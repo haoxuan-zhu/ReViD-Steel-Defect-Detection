@@ -1,0 +1,4 @@
+{
+  "model_directory": "weights",
+  "reference_results": "private/submission.zip"
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "stage": "public",
+    "path": "pretrained/rf-detr-large.pth",
+    "bytes": 1571684963,
+    "sha256": "86879a31a42ea4c091ee8d758654bf5c8c465f773f08e95a9143653f0f529cba",
+    "role": "public_initialization"
+  },
+  {
+    "stage": "base",
+    "path": "stages/base.pth",
+    "bytes": 600480047,
+    "sha256": "d9bb7d480cdd11b3558706a7c22c92a2acb5713e222050740b3033564a10bb7f",
+    "role": "stage_reproduction"
+  },
+  {
+    "stage": "robust",
+    "path": "stages/robust.pth",
+    "bytes": 600480175,
+    "sha256": "2aad45f55786b882e9bac197f1a0002c2500b11f100e99208957b3b7de2c4e06",
+    "role": "stage_reproduction"
+  },
+  {
+    "stage": "contrastive",
+    "path": "stages/contrastive.pth",
+    "bytes": 600482735,
+    "sha256": "85d4d81dd08d7d554cf49a5349acee7e8073701b122e029dd3fe504306b656ab",
+    "role": "stage_reproduction"
+  },
+  {
+    "stage": "denoising",
+    "path": "stages/denoising.pth",
+    "bytes": 600482735,
+    "sha256": "d9f16ef80c6bf2b9f977acc898393eae8ac0ee0bb0a5a19db0c5a6ad5ac95b51",
+    "role": "stage_reproduction"
+  },
+  {
+    "stage": "context",
+    "path": "stages/context.pth",
+    "bytes": 600483183,
+    "sha256": "6f4fa0e18a7f028a7ccd0b71b5e491d42c91eae2269e021d2c89fe61dc18824e",
+    "role": "stage_reproduction"
+  },
+  {
+    "stage": "stabilize",
+    "path": "model.pth",
+    "bytes": 600483311,
+    "sha256": "5cf12fd9c02069f02c01cb0235f3e1dfa5c15423732d38890c9ce6955f018398",
+    "role": "final_inference"
+  }
+]

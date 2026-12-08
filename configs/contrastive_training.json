@@ -1,0 +1,142 @@
+{
+  "package": "rfdetr==1.11.0",
+  "seed": 20261001,
+  "model": {
+    "resolution": 2016,
+    "num_classes": 9,
+    "gradient_checkpointing": true,
+    "compile": false,
+    "num_queries": 300,
+    "num_select": 300,
+    "positional_encoding_size": 144
+  },
+  "train": {
+    "epochs": 2,
+    "batch_size": 2,
+    "eval_batch_size": 1,
+    "grad_accum_steps": 24,
+    "devices": 1,
+    "accelerator": "gpu",
+    "strategy": "auto",
+    "amp_dtype": "bf16",
+    "lr": 1e-05,
+    "lr_encoder": 5e-06,
+    "lr_vit_layer_decay": 0.8,
+    "lr_component_decay": 0.7,
+    "weight_decay": 0.0001,
+    "warmup_epochs": 0,
+    "lr_scheduler": "torch.optim.lr_scheduler.CosineAnnealingLR",
+    "lr_scheduler_kwargs": {
+      "T_max": 2,
+      "eta_min": 1e-07
+    },
+    "lr_scheduler_interval": "epoch",
+    "lr_scheduler_monitor": "steel/score",
+    "clip_max_norm": 0.1,
+    "use_ema": true,
+    "ema_decay": 0.993,
+    "ema_tau": 0,
+    "eval_base_model": false,
+    "eval_interval": 1,
+    "compute_val_loss": true,
+    "checkpoint_interval": 1,
+    "run_test": false,
+    "early_stopping": false,
+    "multi_scale": false,
+    "expanded_scales": false,
+    "scale_jitter": false,
+    "augmentation_backend": "torchvision",
+    "num_workers": 4,
+    "persistent_workers": true,
+    "prefetch_factor": 2,
+    "pin_memory": true,
+    "pack_targets": false,
+    "progress_bar": null,
+    "tensorboard": false,
+    "wandb": false,
+    "num_sanity_val_steps": 2
+  },
+  "transforms": {
+    "long_sides": [
+      1512,
+      1792,
+      2016
+    ],
+    "crop_probability": 0.5,
+    "native_crop_sides": [
+      1536,
+      2048
+    ],
+    "object_centered_fraction_of_crops": 0.5,
+    "horizontal_flip": 0.5,
+    "vertical_flip": 0.5,
+    "photometric_probability": 0.3,
+    "brightness_range": [
+      0.9,
+      1.1
+    ],
+    "contrast_range": [
+      0.9,
+      1.1
+    ],
+    "jpeg_draft": false,
+    "preserve_aspect_round_dimensions_to": 56
+  },
+  "selection": {
+    "validation_sources": 640,
+    "training_sources": 2459,
+    "score": "100*(0.2*precision+0.6*recall+0.2*ap50)",
+    "prediction_floor": 0.0001,
+    "identity_nms": null,
+    "threshold": "exact global threshold scan on held640 each epoch; replay before acceptance",
+    "rank": [
+      "score",
+      "ap50",
+      "recall",
+      "precision",
+      "earlier_epoch"
+    ],
+    "minimum_epochs": 2,
+    "no_score_improvement_patience": 2,
+    "early_stop_requires_lr_reduced_to_fraction": 0.25,
+    "early_stop_lr_floor_aware": true
+  },
+  "initialization": {
+    "filename": "stages/robust.pth",
+    "sha256": "2aad45f55786b882e9bac197f1a0002c2500b11f100e99208957b3b7de2c4e06",
+    "type": "Preceding training stage EMA detector parameters"
+  },
+  "budget": {
+    "max_training_wall_hours": 1,
+    "stop_at": "completed epoch with validation and full checkpoint",
+    "max_epochs": 2,
+    "recent_epoch_weights": 1,
+    "preserve": "Best score, best AP, latest complete resumable state"
+  },
+  "robustness": {
+    "modes": [
+      "identity",
+      "gamma[.7,1.4]",
+      "contrast[.8,1.2]",
+      "smooth_light_field<=.12"
+    ],
+    "weights": [
+      0.5,
+      5
+    ],
+    "gate": "GT-matched teacher IoU>=.5 and correct argmax class",
+    "ramp_epochs": 1
+  },
+  "query_contrastive": {
+    "enabled": true,
+    "classes": 9,
+    "queue_per_class": 64,
+    "temperature": 0.2,
+    "weight": 0.1,
+    "teacher_iou_gate": 0.5,
+    "ramp_epochs": 1,
+    "features": "final decoder before class_embed",
+    "negative_source": "other GT classes only",
+    "queue_update": "single-rank ordered detached teacher features; distributed gather is retained for future resource qualification"
+  }
+}

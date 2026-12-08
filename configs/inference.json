@@ -1,0 +1,178 @@
+{
+  "checkpoint_sha256": "5cf12fd9c02069f02c01cb0235f3e1dfa5c15423732d38890c9ce6955f018398",
+  "classes": [
+    "zonglie",
+    "jiaza",
+    "mamianmakeng",
+    "yanghuatiepi",
+    "gunyin",
+    "yiwuyaru",
+    "huashang",
+    "jieba",
+    "qilie"
+  ],
+  "grid": [
+    0.6,
+    0.45,
+    0.75,
+    0.3,
+    0.9
+  ],
+  "support_options": [
+    {
+      "iou": 0.6,
+      "floor": 0.25
+    },
+    {
+      "iou": 0.45,
+      "floor": 0.25
+    },
+    {
+      "iou": 0.75,
+      "floor": 0.25
+    },
+    {
+      "iou": 0.3,
+      "floor": 0.25
+    },
+    {
+      "iou": 0.9,
+      "floor": 0.25
+    },
+    {
+      "iou": 0.6,
+      "floor": 0.5
+    },
+    {
+      "iou": 0.45,
+      "floor": 0.5
+    },
+    {
+      "iou": 0.75,
+      "floor": 0.5
+    },
+    {
+      "iou": 0.3,
+      "floor": 0.5
+    },
+    {
+      "iou": 0.9,
+      "floor": 0.5
+    },
+    {
+      "iou": 0.6,
+      "floor": 1.0
+    },
+    {
+      "iou": 0.45,
+      "floor": 1.0
+    },
+    {
+      "iou": 0.75,
+      "floor": 1.0
+    },
+    {
+      "iou": 0.3,
+      "floor": 1.0
+    },
+    {
+      "iou": 0.9,
+      "floor": 1.0
+    }
+  ],
+  "class_view_policies": [
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0
+  ],
+  "class_support_overlaps": [
+    0.7,
+    0.5,
+    0.7,
+    0.7,
+    0.5,
+    0.5,
+    0.7,
+    0.5,
+    0.7
+  ],
+  "class_soft_nms": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false
+  ],
+  "class_view_masks": [
+    "all",
+    "all",
+    "all",
+    "all",
+    "all",
+    "no_dark_gamma",
+    "all",
+    "no_clahe",
+    "all"
+  ],
+  "selected": {
+    "indices": [
+      6,
+      1,
+      0,
+      2,
+      3,
+      6,
+      2,
+      1,
+      3
+    ],
+    "thresholds": [
+      0.14470328,
+      0.23769345,
+      0.20246746,
+      0.18700485,
+      0.160915,
+      0.09860386,
+      0.14103346,
+      0.14928866,
+      0.26521324
+    ]
+  },
+  "global_search_indices": [
+    6,
+    136,
+    0,
+    32,
+    18,
+    51,
+    152,
+    46,
+    3
+  ],
+  "whole_long_side": 2016,
+  "highres_long_side": 3024,
+  "large_source_min_exclusive": 2048,
+  "gamma": [
+    0.7,
+    1.4
+  ],
+  "clahe": {
+    "clip_limit": 2.0,
+    "tile_grid": [
+      8,
+      8
+    ]
+  },
+  "scoring": "flip_median",
+  "gaussian_sigma": 0.5
+}
